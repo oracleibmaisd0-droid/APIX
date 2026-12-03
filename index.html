@@ -290,6 +290,47 @@ glass-button{
   -webkit-touch-callout: none !important;
   -webkit-tap-highlight-color: transparent !important;
 }
+
+.ad-container {
+    position: absolute;
+    top: 165px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    z-index: 900;
+}
+
+.ad-title {
+    font-size: 12px;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+    /* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
   </style>    
 </head>    
 <body>
@@ -388,12 +429,38 @@ glass-button{
         align-items: center;
         justify-content: center;
         height: 80px;
-        width: 80px;
-    "></div>
+        width: 80px;"></div>
   </header>    
   
   <!-- CONTENIDO BOTONES -->    
-  <main>    
+  
+  <!-- Ad -->
+<details open class="ad-container">
+
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : 'f264ef93f8fb29b36a3d799e8da94b60',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/f264ef93f8fb29b36a3d799e8da94b60"></script>
+    </div>
+
+</details>
+<!-- /Ad -->
+  
+  <main>
+  
     <div class="buttons-container">    
       
       
@@ -780,15 +847,6 @@ function marcarTitle(titleBuscado, color, fechaCaducidad) {
 <script
   type="module"
   src="https://cdn.jsdelivr.net/npm/glassy-liquid@0.1/dist/glassy-liquid.min.js">
-</script>
-
-<script>
-const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-if (movimientoReducido.matches) { 
-    alert("Es posible que las animaciones de tu sistema operativo est\u00E9n desactivadas.\n\nEsto puede impedir que algunos efectos de movimiento, elasticidad y deformaci\u00F3n funcionen correctamente.\n\n" +
-        "Activa las animaciones del sistema para intentar efectuar todas las animaciones de la web.");
-}
 </script>
 
 </body>  
